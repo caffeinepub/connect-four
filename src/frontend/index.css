@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Outfit Font ─── */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Connect Four Design Tokens */
+    /* Background: off-white warm */
+    --background: 0.97 0.01 85;
+    --foreground: 0.18 0.04 260;
+
+    /* Card: white */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 260;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 260;
+
+    /* Primary: deep navy blue */
+    --primary: 0.25 0.08 260;
+    --primary-foreground: 0.97 0 0;
+
+    /* Secondary: muted blue-gray */
+    --secondary: 0.88 0.02 250;
+    --secondary-foreground: 0.25 0.08 260;
+
+    --muted: 0.92 0.01 250;
+    --muted-foreground: 0.5 0.04 260;
+
+    --accent: 0.85 0.05 200;
+    --accent-foreground: 0.18 0.08 260;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.85 0.02 250;
+    --input: 0.88 0.02 250;
+    --ring: 0.5 0.1 260;
+
+    /* Game-specific tokens */
+    --board-bg: 0.28 0.12 260;
+    --board-bg-hover: 0.32 0.12 260;
+    --cell-empty: 0.22 0.1 260;
+    --player1: 0.82 0.19 92;   /* golden yellow */
+    --player1-win: 0.88 0.22 92;
+    --player2: 0.62 0.22 25;   /* vivid red */
+    --player2-win: 0.68 0.26 25;
+    --win-ring: 1 0 0;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+/* ─── Game-specific CSS ─── */
+.board-bg {
+  background-color: oklch(var(--board-bg));
+}
+
+.cell-empty {
+  background-color: oklch(var(--cell-empty));
+}
+
+.piece-p1 {
+  background-color: oklch(var(--player1));
+}
+
+.piece-p2 {
+  background-color: oklch(var(--player2));
+}
+
+.piece-p1-win {
+  background-color: oklch(var(--player1-win));
+  box-shadow: 0 0 0 3px oklch(var(--win-ring)), 0 0 0 5px oklch(var(--player1));
+}
+
+.piece-p2-win {
+  background-color: oklch(var(--player2-win));
+  box-shadow: 0 0 0 3px oklch(var(--win-ring)), 0 0 0 5px oklch(var(--player2));
+}
+
+.column-hover {
+  background-color: oklch(var(--board-bg-hover));
+}
+
+/* Drop animation */
+@keyframes drop-in {
+  0% {
+    transform: translateY(-300%);
+    opacity: 0.6;
+  }
+  70% {
+    transform: translateY(8%);
+  }
+  85% {
+    transform: translateY(-4%);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.piece-drop {
+  animation: drop-in 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Win pulse */
+@keyframes win-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.win-pulse {
+  animation: win-pulse 0.7s ease-in-out infinite;
+}
